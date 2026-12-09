@@ -14,11 +14,11 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-app
 body[data-t=neon]{--ac:#00c8e0;--glow:0 0 14px #00e5ff88}
 body[data-t=gold]{--ac:#d99a00;--glow:0 0 14px #ffc40088}
 body[data-t=sakura]{--ac:#e0457f;--glow:0 0 14px #ff6fa588}
-main{max-width:560px;margin:0 auto;padding:16px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 96px}
 h1{font-size:22px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--glow)}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1}
+.tabs{display:flex;gap:2px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.tabs button{flex:1;border:0;background:transparent;font-size:11px;line-height:1.3;padding:4px 2px;color:var(--mut)}
 button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;cursor:pointer}
 button.p,.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -38,13 +38,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hide{display:none}
 input.in{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+.tabs button.on{background:transparent;color:var(--ac);font-weight:700}
+.tabs button span{font-size:21px}
 </style>
 </head>
 <body data-t="default">
 <main>
 <h1><span>⚡ Quiz Battle</span><span id="vipb" class="mut"></span></h1>
 <div class="tabs">
-<button data-v="home" class="on">Тоглох</button><button data-v="board">Ranking</button><button data-v="vip">VIP</button><button data-v="admin" id="adm" class="hide">Admin</button>
+<button data-v="home" class="on"><span>🎮</span><br>Тоглох</button><button data-v="board"><span>🏆</span><br>Ranking</button><button data-v="vip"><span>👑</span><br>VIP</button><button data-v="prof"><span>👤</span><br>Профайл</button><button data-v="admin" id="adm" class="hide"><span>🛠</span><br>Admin</button>
 </div>
 
 <section id="home">
@@ -85,6 +87,10 @@ input.in{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--bd);bo
 </section>
 
 <section id="auth" class="hide"><div class="card"><div style="font-weight:700;margin-bottom:8px">Нэвтрэх / Бүртгүүлэх</div><input id="nm" class="in" maxlength="14" placeholder="Нэр (бүртгүүлэхэд)"><input id="em" class="in" type="email" placeholder="Имэйл"><input id="pw" class="in" type="password" placeholder="Нууц үг (6+ тэмдэгт)"><div class="grid"><button class="p" id="si">Нэвтрэх</button><button id="su">Бүртгүүлэх</button></div><p class="mut" id="am"></p></div></section>
+<section id="prof" class="hide"><div class="card"><div style="font-weight:700;margin-bottom:8px">👤 Профайл</div><div id="pi"></div></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">Нэр солих</div><input id="pn" class="in" maxlength="14" placeholder="Шинэ нэр"><button class="p" id="pns" style="width:100%">Хадгалах</button></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">Нууц үг солих</div><input id="p0" class="in" type="password" placeholder="Одоогийн нууц үг"><input id="p1" class="in" type="password" placeholder="Шинэ нууц үг (6+ тэмдэгт)"><button class="p" id="pps" style="width:100%">Солих</button></div>
+<p class="mut" id="pm"></p><button id="pout" style="width:100%">Гарах</button></section>
 <section id="admin" class="hide"><div class="card"><div style="font-weight:700">Хүлээгдэж буй VIP хүсэлт</div><div id="rq"></div></div><div class="card"><div style="font-weight:700">Хэрэглэгч хайх (нэр, имэйл)</div><input id="sq" class="in" placeholder="Нэр эсвэл имэйл" style="margin-top:8px"><div id="ul"></div><p class="mut" id="ast"></p></div></section>
 <section id="lobby" class="hide"><div class="card"><div class="mut">Lobby код</div><div class="big" id="lc" style="letter-spacing:4px"></div><p class="mut" id="lh"></p><input id="lk" readonly onclick="this.select()" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:13px system-ui;text-align:center"><div id="lp"></div><button class="p" id="ls" style="width:100%;margin-top:10px">⚔️ Battle эхлүүлэх</button><p class="mut">Кодыг найздаа илгээж тэр нээж орно. Lobby-г үүсгэгч (👑) Battle эхлүүлнэ, бүхэн ижил асуулттай нэгэн зэрэг эхэлнэ. Lobby тоглолт ELO-д нөлөөлөхгүй.</p><button id="ll" style="width:100%">Гарах</button></div></section>
 <section id="board" class="hide"><div class="card" id="lb"></div></section>
@@ -151,9 +157,9 @@ function $(i){return document.getElementById(i)}
 function isVip(){return S.vip>Date.now()}
 function tier(e){var t=TIERS[0];for(var i=0;i<TIERS.length;i++)if(e>=TIERS[i][0])t=TIERS[i];return t}
 function bdg(){return isVip()&&S.badge?" "+S.badge:""}
-function show(v){if(!AU)v="auth";["home","game","res","board","vip","lobby","auth","admin"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
- document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v||(v!=="board"&&v!=="vip"&&v!=="admin"&&b.dataset.v==="home"))});
- if(v==="board")board();if(v==="vip")vip();if(v==="admin")admin();if(v==="home")home()}
+function show(v){if(!AU)v="auth";document.querySelector(".tabs").style.display=(!AU||v==="game")?"none":"flex";["home","game","res","board","vip","lobby","auth","admin","prof"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
+ document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v||(v!=="board"&&v!=="vip"&&v!=="admin"&&v!=="prof"&&b.dataset.v==="home"))});
+ if(v==="board")board();if(v==="vip")vip();if(v==="admin")admin();if(v==="prof")prof();if(v==="home")home()}
 function home(){var t=tier(S.elo),n=null;for(var i=0;i<TIERS.length;i++)if(TIERS[i][0]>S.elo){n=TIERS[i];break}
  $("elo").textContent=S.elo;$("tier").textContent=t[2]+" "+t[1];$("rec").textContent=S.w+" хожил · "+S.l+" хожигдсон · streak "+S.streak;
  if(n){$("tb").style.width=Math.round((S.elo-t[0])/(n[0]-t[0])*100)+"%";$("nxt").textContent=n[1]+" хүртэл "+(n[0]-S.elo)+" ELO"}
@@ -262,7 +268,7 @@ function initFB(){show("auth");if(!FB_CONFIG.apiKey||!window.firebase){$("am").t
   ref.get().then(function(s){if(!s.exists)return ref.set({email:u.email,name:(NM||u.email.split("@")[0]).slice(0,14),elo:1000,w:0,l:0,streak:0,vipUntil:0,badge:"",theme:"default",playDay:0,playCount:0,pending:false})})
   .then(function(){UNSUB=ref.onSnapshot(function(s){var x=s.data();if(!x)return;
    S.elo=x.elo;S.w=x.w;S.l=x.l;S.streak=x.streak;S.vip=x.vipUntil;S.badge=x.badge;S.theme=x.theme;S.name=x.name;S.pc=x.playDay===today()?x.playCount:0;
-   if(!$("auth").classList.contains("hide"))show("home");home();updAcc();if(!$("vip").classList.contains("hide"))vip();
+   if(!$("auth").classList.contains("hide"))show("home");home();updAcc();if(!$("vip").classList.contains("hide"))vip();if(!$("prof").classList.contains("hide"))prof();
    if(PL){var c=PL;PL=null;joinLobby(c)}})}).catch(function(e){$("am").textContent="Алдаа: "+e.message})})}
 function amsg(c){return {"auth/invalid-email":"Имэйл буруу байна","auth/weak-password":"Нууц үг хамгийн багадаа 6 тэмдэгт байна","auth/email-already-in-use":"Энэ имэйл бүртгэлтэй байна","auth/invalid-credential":"Имэйл эсвэл нууц үг буруу","auth/user-not-found":"Бүртгэл олдсонгүй","auth/wrong-password":"Нууц үг буруу","auth/missing-password":"Нууц үгээ оруулна уу"}[c]||"Алдаа: "+c}
 function authDo(up){if(!DBF)return;var e=$("em").value.trim(),p=$("pw").value,a=firebase.auth();$("am").textContent="";NM=$("nm").value.trim();
@@ -289,6 +295,16 @@ function admin(){if(!AU)return;$("ast").textContent="Ачаалж байна..."
  .catch(function(e){$("ast").textContent="Хүсэлт уншиж чадсангүй: "+e.message});
  DBF.collection("users").limit(300).get().then(function(q){AUS=[];q.forEach(function(d){var x=d.data();x.id=d.id;AUS.push(x)});ul();$("ast").textContent=""}).catch(function(e){$("ast").textContent="Алдаа: "+e.message})}
 $("sq").oninput=ul;
+function pmsg(t){$("pm").textContent=t}
+function prof(){if(!AU)return;var box=$("pi");box.innerHTML="";var t=tier(S.elo),R=[["Нэр",S.name||""],["Имэйл",AU.email],["Зэрэглэл",t[2]+" "+t[1]+" · "+S.elo+" ELO"],["Тоглолт",S.w+" хожил · "+S.l+" хожигдсон · streak "+S.streak],["VIP",isVip()?tstr(S.vip):"Идэвхгүй"],["Өнөөдөр",isVip()?"Хязгааргүй":(S.pc||0)+"/5 ranked"]];
+ R.forEach(function(x){var r=document.createElement("div");r.className="row";r.style.padding="5px 0";var a=document.createElement("span");a.className="mut";a.textContent=x[0];var b=document.createElement("b");b.textContent=x[1];r.appendChild(a);r.appendChild(b);box.appendChild(r)});
+ if(document.activeElement!==$("pn"))$("pn").value=S.name||""}
+$("pns").onclick=function(){var v=$("pn").value.trim().slice(0,14);if(!v)return pmsg("Нэр хоосон байж болохгүй");
+ DBF.collection("users").doc(AU.uid).update({name:v}).then(function(){pmsg("✅ Нэр хадгалагдлаа")}).catch(function(){pmsg("Хадгалж чадсангүй")})};
+$("pps").onclick=function(){var o=$("p0").value,n=$("p1").value;if(n.length<6)return pmsg("Шинэ нууц үг хамгийн багадаа 6 тэмдэгт байна");
+ AU.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(AU.email,o)).then(function(){return AU.updatePassword(n)})
+ .then(function(){$("p0").value="";$("p1").value="";pmsg("✅ Нууц үг солигдлоо")}).catch(function(e){pmsg(amsg(e.code))})};
+$("pout").onclick=function(){leave();firebase.auth().signOut()};
 $("go").onclick=rankedStart;$("again").onclick=rankedStart;
 $("mk").onclick=function(){mkLobby()};$("ll").onclick=function(){leave();show("home")};
 
