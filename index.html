@@ -245,7 +245,7 @@ function vip(){var v=isVip();$("vs").textContent=v?"VIP идэвхтэй: "+new 
  $("badges").innerHTML="";BADGES.forEach(function(b){var e=document.createElement("button");e.textContent=(v?"":"🔒 ")+b;e.disabled=!v;if(S.badge===b&&v)e.className="p";e.onclick=function(){cset({badge:b})};$("badges").appendChild(e)});
  $("themes").innerHTML="";THEMES.forEach(function(t){var e=document.createElement("button");e.textContent=(t[2]&&!v?"🔒 ":"")+t[1];e.disabled=!!t[2]&&!v;if(S.theme===t[0])e.className="p";e.onclick=function(){cset({theme:t[0]})};$("themes").appendChild(e)})}
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){if(G&&G.iv&&!$("game").classList.contains("hide")){clearInterval(G.iv)}show(b.dataset.v)}});
-var FB_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+var FB_CONFIG={apiKey:"AIzaSyBXNIIGpY8BvNzFbwAMyVNVWKdlpvi2fjk",authDomain:"quiz-battle-4473b.firebaseapp.com",projectId:"quiz-battle-4473b",storageBucket:"quiz-battle-4473b.firebasestorage.app",messagingSenderId:"268929859699",appId:"1:268929859699:web:85d3efa428913377ea6a06"};
 var AU=null,DBF=null,UNSUB=null,NM="",PL=null;
 function today(){return Math.floor((Date.now()+28800000)/86400000)}
 function cset(o){if(AU)DBF.collection("users").doc(AU.uid).update(o).catch(function(){})}
