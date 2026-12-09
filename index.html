@@ -44,7 +44,7 @@ input.in{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--bd);bo
 <main>
 <h1><span>⚡ Quiz Battle</span><span id="vipb" class="mut"></span></h1>
 <div class="tabs">
-<button data-v="home" class="on">Тоглох</button><button data-v="board">Ranking</button><button data-v="vip">VIP</button>
+<button data-v="home" class="on">Тоглох</button><button data-v="board">Ranking</button><button data-v="vip">VIP</button><button data-v="admin" id="adm" class="hide">Admin</button>
 </div>
 
 <section id="home">
@@ -85,6 +85,7 @@ input.in{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--bd);bo
 </section>
 
 <section id="auth" class="hide"><div class="card"><div style="font-weight:700;margin-bottom:8px">Нэвтрэх / Бүртгүүлэх</div><input id="nm" class="in" maxlength="14" placeholder="Нэр (бүртгүүлэхэд)"><input id="em" class="in" type="email" placeholder="Имэйл"><input id="pw" class="in" type="password" placeholder="Нууц үг (6+ тэмдэгт)"><div class="grid"><button class="p" id="si">Нэвтрэх</button><button id="su">Бүртгүүлэх</button></div><p class="mut" id="am"></p></div></section>
+<section id="admin" class="hide"><div class="card"><div style="font-weight:700">Хүлээгдэж буй VIP хүсэлт</div><div id="rq"></div></div><div class="card"><div style="font-weight:700">Хэрэглэгч хайх (нэр, имэйл)</div><input id="sq" class="in" placeholder="Нэр эсвэл имэйл" style="margin-top:8px"><div id="ul"></div><p class="mut" id="ast"></p></div></section>
 <section id="lobby" class="hide"><div class="card"><div class="mut">Lobby код</div><div class="big" id="lc" style="letter-spacing:4px"></div><p class="mut" id="lh"></p><input id="lk" readonly onclick="this.select()" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:13px system-ui;text-align:center"><div id="lp"></div><button class="p" id="ls" style="width:100%;margin-top:10px">⚔️ Battle эхлүүлэх</button><p class="mut">Кодыг найздаа илгээж тэр нээж орно. Lobby-г үүсгэгч (👑) Battle эхлүүлнэ, бүхэн ижил асуулттай нэгэн зэрэг эхэлнэ. Lobby тоглолт ELO-д нөлөөлөхгүй.</p><button id="ll" style="width:100%">Гарах</button></div></section>
 <section id="board" class="hide"><div class="card" id="lb"></div></section>
 
@@ -97,7 +98,7 @@ input.in{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--bd);bo
 <button id="p30" class="p">30 хоног<br><b>19,900₮</b></button>
 </div>
 <p class="mut" id="vs"></p>
-<p class="mut">Хүсэлт илгээгээд QPay-ээр төлнө (гүйлгээний утгад имэйлээ бичнэ). Админ төлбөрийг шалгаад VIP-г идэвхжүүлнэ. VIP нь зөвхөн сервер талаас олгогддог тул хөтөч дээр хуурч болохгүй.</p>
+<p class="mut">Багцаа сонгож хүсэлт илгээгээд, дансаар шилжүүлнэ (гүйлгээний утгад имэйлээ бичнэ). Төлбөр орсны дараа админ VIP-г идэвхжүүлнэ.</p>
 </div>
 <div class="card"><div style="font-weight:700">Badge сонгох</div><div class="grid" id="badges" style="margin-top:8px"></div></div>
 <div class="card"><div style="font-weight:700">Theme сонгох</div><div class="grid" id="themes" style="margin-top:8px"></div></div>
@@ -150,9 +151,9 @@ function $(i){return document.getElementById(i)}
 function isVip(){return S.vip>Date.now()}
 function tier(e){var t=TIERS[0];for(var i=0;i<TIERS.length;i++)if(e>=TIERS[i][0])t=TIERS[i];return t}
 function bdg(){return isVip()&&S.badge?" "+S.badge:""}
-function show(v){if(!AU)v="auth";["home","game","res","board","vip","lobby","auth"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
- document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v||(v!=="board"&&v!=="vip"&&b.dataset.v==="home"))});
- if(v==="board")board();if(v==="vip")vip();if(v==="home")home()}
+function show(v){if(!AU)v="auth";["home","game","res","board","vip","lobby","auth","admin"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
+ document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v||(v!=="board"&&v!=="vip"&&v!=="admin"&&b.dataset.v==="home"))});
+ if(v==="board")board();if(v==="vip")vip();if(v==="admin")admin();if(v==="home")home()}
 function home(){var t=tier(S.elo),n=null;for(var i=0;i<TIERS.length;i++)if(TIERS[i][0]>S.elo){n=TIERS[i];break}
  $("elo").textContent=S.elo;$("tier").textContent=t[2]+" "+t[1];$("rec").textContent=S.w+" хожил · "+S.l+" хожигдсон · streak "+S.streak;
  if(n){$("tb").style.width=Math.round((S.elo-t[0])/(n[0]-t[0])*100)+"%";$("nxt").textContent=n[1]+" хүртэл "+(n[0]-S.elo)+" ELO"}
@@ -240,11 +241,13 @@ function board(){$("lb").textContent="Ачаалж байна...";DBF.collection
   var n=document.createElement("span");n.className="n";n.textContent=x.name;if(x.vipUntil>Date.now()&&x.badge){var t=document.createElement("span");t.className="tag";t.textContent=x.badge;n.appendChild(t)}
   var e=document.createElement("span");e.textContent=tier(x.elo)[2]+" "+x.elo;r.appendChild(b);r.appendChild(n);r.appendChild(e);box.appendChild(r)});
  if(!i)box.textContent="Одоогоор тоглогч алга"}).catch(function(){$("lb").textContent="Ranking ачаалж чадсангүй"})}
-function buy(d){DBF.collection("vipRequests").doc(AU.uid).set({plan:d,email:AU.email,name:S.name,ts:Date.now()}).then(function(){$("vs").textContent="✅ "+d+" хоногийн VIP хүсэлт илгээгдлээ. QPay-ээр төлбөрөө хийнэ үү, админ баталгаажуулмагц идэвхжинэ."}).catch(function(){$("vs").textContent="Хүсэлт илгээж чадсангүй"})}
+function buy(d){DBF.collection("vipRequests").doc(AU.uid).set({plan:d,email:AU.email,name:S.name,ts:Date.now()}).then(function(){$("vs").textContent="✅ "+d+" хоногийн VIP хүсэлт илгээгдлээ. Төлбөр: "+(d==7?"9,900₮":"19,900₮")+" · "+PAY_INFO+" · Гүйлгээний утга: "+AU.email+". Төлбөр орсны дараа админ идэвхжүүлнэ."}).catch(function(){$("vs").textContent="Хүсэлт илгээж чадсангүй"})}
 function vip(){var v=isVip();$("vs").textContent=v?"VIP идэвхтэй: "+new Date(S.vip).toLocaleDateString("mn-MN")+" хүртэл":"VIP идэвхгүй";
  $("badges").innerHTML="";BADGES.forEach(function(b){var e=document.createElement("button");e.textContent=(v?"":"🔒 ")+b;e.disabled=!v;if(S.badge===b&&v)e.className="p";e.onclick=function(){cset({badge:b})};$("badges").appendChild(e)});
  $("themes").innerHTML="";THEMES.forEach(function(t){var e=document.createElement("button");e.textContent=(t[2]&&!v?"🔒 ":"")+t[1];e.disabled=!!t[2]&&!v;if(S.theme===t[0])e.className="p";e.onclick=function(){cset({theme:t[0]})};$("themes").appendChild(e)})}
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){if(G&&G.iv&&!$("game").classList.contains("hide")){clearInterval(G.iv)}show(b.dataset.v)}});
+var PAY_INFO="Банк: [БАНКНЫ НЭР] · Данс: [ДАНСНЫ ДУГААР] · Хүлээн авагч: [НЭР]";
+var AUS=[];
 var FB_CONFIG={apiKey:"AIzaSyBXNIIGpY8BvNzFbwAMyVNVWKdlpvi2fjk",authDomain:"quiz-battle-4473b.firebaseapp.com",projectId:"quiz-battle-4473b",storageBucket:"quiz-battle-4473b.firebasestorage.app",messagingSenderId:"268929859699",appId:"1:268929859699:web:85d3efa428913377ea6a06"};
 var AU=null,DBF=null,UNSUB=null,NM="",PL=null;
 function today(){return Math.floor((Date.now()+28800000)/86400000)}
@@ -254,9 +257,9 @@ function updAcc(){$("who").textContent="👤 "+(S.name||"");$("pl").textContent=
 function initFB(){show("auth");if(!FB_CONFIG.apiKey||!window.firebase){$("am").textContent="Firebase тохиргоо хийгдээгүй байна: index.html дотор FB_CONFIG-ийг бөглөнө үү.";return}
  firebase.initializeApp(FB_CONFIG);DBF=firebase.firestore();
  firebase.auth().onAuthStateChanged(function(u){AU=u;if(UNSUB){UNSUB();UNSUB=null}
-  if(!u){leave();show("auth");return}
-  var ref=DBF.collection("users").doc(u.uid);
-  ref.get().then(function(s){if(!s.exists)return ref.set({name:(NM||u.email.split("@")[0]).slice(0,14),elo:1000,w:0,l:0,streak:0,vipUntil:0,badge:"",theme:"default",playDay:0,playCount:0,pending:false})})
+  if(!u){leave();$("adm").classList.add("hide");show("auth");return}
+  var ref=DBF.collection("users").doc(u.uid);DBF.collection("admins").doc(u.uid).get().then(function(a){$("adm").classList.toggle("hide",!a.exists)}).catch(function(){});
+  ref.get().then(function(s){if(!s.exists)return ref.set({email:u.email,name:(NM||u.email.split("@")[0]).slice(0,14),elo:1000,w:0,l:0,streak:0,vipUntil:0,badge:"",theme:"default",playDay:0,playCount:0,pending:false})})
   .then(function(){UNSUB=ref.onSnapshot(function(s){var x=s.data();if(!x)return;
    S.elo=x.elo;S.w=x.w;S.l=x.l;S.streak=x.streak;S.vip=x.vipUntil;S.badge=x.badge;S.theme=x.theme;S.name=x.name;S.pc=x.playDay===today()?x.playCount:0;
    if(!$("auth").classList.contains("hide"))show("home");home();updAcc();if(!$("vip").classList.contains("hide"))vip();
@@ -269,6 +272,23 @@ async function rankedStart(){if(!AU)return show("auth");var d=today(),ref=DBF.co
   if(!vip&&c>=5)throw new Error("limit");tx.update(ref,{playDay:d,playCount:c+1,pending:true})});start()}
  catch(e){show("home");lerr(e.message==="limit"?"Өнөөдрийн 5 үнэгүй тоглолт дууслаа. Маргааш дахин тоглох эсвэл VIP авна уу.":"Алдаа гарлаа. Интернэт болон төхөөрөмжийн цагаа шалгана уу.")}}
 $("si").onclick=function(){authDo(0)};$("su").onclick=function(){authDo(1)};$("out").onclick=function(){leave();firebase.auth().signOut()};
+function tstr(ms){return ms>Date.now()?new Date(ms).toLocaleDateString("mn-MN")+" хүртэл":"—"}
+function btn(t,f){var b=document.createElement("button");b.textContent=t;b.style.padding="4px 8px";b.onclick=f;return b}
+function grant(uid,days,fromReq){var ref=DBF.collection("users").doc(uid);
+ DBF.runTransaction(async function(tx){var x=(await tx.get(ref)).data();tx.update(ref,{vipUntil:days>0?Math.max(Date.now(),x.vipUntil||0)+days*864e5:0})})
+ .then(function(){if(fromReq)return DBF.collection("vipRequests").doc(uid).delete()}).then(admin).catch(function(e){$("ast").textContent="Алдаа: "+e.message})}
+function ul(){var k=($("sq").value||"").trim().toLowerCase(),box=$("ul");box.innerHTML="";
+ AUS.filter(function(x){return !k||String(x.name).toLowerCase().indexOf(k)>=0||String(x.email||"").toLowerCase().indexOf(k)>=0}).sort(function(a,b){return b.elo-a.elo}).slice(0,30).forEach(function(x){
+  var r=document.createElement("div");r.className="lb";r.style.flexWrap="wrap";var n=document.createElement("span");n.className="n";
+  n.textContent=x.name+(x.email?" · "+x.email:"")+" · "+tier(x.elo)[2]+x.elo+" · VIP: "+tstr(x.vipUntil);
+  r.appendChild(n);r.appendChild(btn("+7",function(){grant(x.id,7)}));r.appendChild(btn("+30",function(){grant(x.id,30)}));r.appendChild(btn("✕",function(){grant(x.id,0)}));box.appendChild(r)})}
+function admin(){if(!AU)return;$("ast").textContent="Ачаалж байна...";
+ DBF.collection("vipRequests").orderBy("ts","desc").limit(30).get().then(function(q){var box=$("rq");box.innerHTML="";if(q.empty)box.innerHTML='<p class="mut">Хүсэлт алга</p>';
+  q.forEach(function(d){var x=d.data(),r=document.createElement("div");r.className="lb";r.style.flexWrap="wrap";var n=document.createElement("span");n.className="n";n.textContent=x.name+" · "+x.email+" · "+x.plan+" хоног";
+   r.appendChild(n);r.appendChild(btn("✓ Олгох",function(){grant(d.id,x.plan,1)}));r.appendChild(btn("✕",function(){DBF.collection("vipRequests").doc(d.id).delete().then(admin)}));box.appendChild(r)})})
+ .catch(function(e){$("ast").textContent="Хүсэлт уншиж чадсангүй: "+e.message});
+ DBF.collection("users").limit(300).get().then(function(q){AUS=[];q.forEach(function(d){var x=d.data();x.id=d.id;AUS.push(x)});ul();$("ast").textContent=""}).catch(function(e){$("ast").textContent="Алдаа: "+e.message})}
+$("sq").oninput=ul;
 $("go").onclick=rankedStart;$("again").onclick=rankedStart;
 $("mk").onclick=function(){mkLobby()};$("ll").onclick=function(){leave();show("home")};
 
