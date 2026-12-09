@@ -37,6 +37,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .me{background:color-mix(in srgb,var(--ac) 14%,transparent);border-radius:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hide{display:none}
+input.in{width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
 </style>
 </head>
 <body data-t="default">
@@ -48,17 +49,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <section id="home">
 <div class="card">
+<div class="row" style="margin-bottom:8px"><span id="who" class="mut"></span><button id="out" style="padding:4px 10px">Гарах</button></div>
 <div class="mut">Таны зэрэглэл</div>
 <div class="row"><div class="big" id="elo">1000</div><div style="text-align:right"><div id="tier" style="font-weight:700;font-size:18px"></div><div class="mut" id="rec"></div></div></div>
 <div class="bar"><i id="tb" style="width:0"></i></div>
-<div class="mut" id="nxt"></div>
+<div class="mut" id="nxt"></div><div class="mut" id="pl" style="margin-top:6px;font-weight:600"></div>
 </div>
 <div class="card">
 <div style="font-weight:700">60 секундийн тулаан</div>
 <p class="mut">Аль болох олон асуултад зөв хариулаад өрсөлдөгчөө ял. Өөрөөс өндөр ELO-той хүнийг хожвол илүү оноо авна. 3+ дараалан хожвол бонус орно.</p>
 <button class="p" id="go" style="width:100%">⚔️ Тулаан эхлэх</button>
 <button id="mk" style="width:100%;margin-top:8px">🏠 Lobby үүсгэх (найзуудтайгаа)</button>
-<input id="nm" maxlength="14" placeholder="Таны нэр (Lobby-д харагдана)" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit">
 <div style="display:flex;gap:6px;margin-top:8px"><input id="jc" placeholder="Lobby код (жишээ: AB12)" style="flex:1;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit"><button id="jb">Орох</button></div><p class="mut" id="jm"></p>
 </div>
 </section>
@@ -83,19 +84,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </div>
 </section>
 
+<section id="auth" class="hide"><div class="card"><div style="font-weight:700;margin-bottom:8px">Нэвтрэх / Бүртгүүлэх</div><input id="nm" class="in" maxlength="14" placeholder="Нэр (бүртгүүлэхэд)"><input id="em" class="in" type="email" placeholder="Имэйл"><input id="pw" class="in" type="password" placeholder="Нууц үг (6+ тэмдэгт)"><div class="grid"><button class="p" id="si">Нэвтрэх</button><button id="su">Бүртгүүлэх</button></div><p class="mut" id="am"></p></div></section>
 <section id="lobby" class="hide"><div class="card"><div class="mut">Lobby код</div><div class="big" id="lc" style="letter-spacing:4px"></div><p class="mut" id="lh"></p><input id="lk" readonly onclick="this.select()" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:13px system-ui;text-align:center"><div id="lp"></div><button class="p" id="ls" style="width:100%;margin-top:10px">⚔️ Battle эхлүүлэх</button><p class="mut">Кодыг найздаа илгээж тэр нээж орно. Lobby-г үүсгэгч (👑) Battle эхлүүлнэ, бүхэн ижил асуулттай нэгэн зэрэг эхэлнэ. Lobby тоглолт ELO-д нөлөөлөхгүй.</p><button id="ll" style="width:100%">Гарах</button></div></section>
 <section id="board" class="hide"><div class="card" id="lb"></div></section>
 
 <section id="vip" class="hide">
 <div class="card">
 <div style="font-weight:700">👑 VIP эрх</div>
-<p class="mut">Тоглолт, ELO, ranking бүгд үнэгүй. VIP нь зөвхөн нэр хүнд, загварт зориулагдсан тул тэнцвэрийг эвдэхгүй.</p>
+<p class="mut">Үнэгүй хэрэглэгч өдөрт 5 ranked тоглолттой (Lobby тоглолт хязгааргүй). VIP нь ranked тоглолтыг хязгааргүй болгож, badge болон theme олгоно.</p>
 <div class="grid">
 <button id="p7" class="p">7 хоног<br><b>9,900₮</b></button>
 <button id="p30" class="p">30 хоног<br><b>19,900₮</b></button>
 </div>
 <p class="mut" id="vs"></p>
-<p class="mut">Демо: бодит QPay нэхэмжлэх, төлбөр баталгаажуулалт нь сервер (backend) шаардана.</p>
+<p class="mut">Хүсэлт илгээгээд QPay-ээр төлнө (гүйлгээний утгад имэйлээ бичнэ). Админ төлбөрийг шалгаад VIP-г идэвхжүүлнэ. VIP нь зөвхөн сервер талаас олгогддог тул хөтөч дээр хуурч болохгүй.</p>
 </div>
 <div class="card"><div style="font-weight:700">Badge сонгох</div><div class="grid" id="badges" style="margin-top:8px"></div></div>
 <div class="card"><div style="font-weight:700">Theme сонгох</div><div class="grid" id="themes" style="margin-top:8px"></div></div>
@@ -104,6 +106,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </section>
 </main>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 var Q=[["Монгол Улсын нийслэл аль нь вэ?","Улаанбаатар","Дархан","Эрдэнэт","Чойбалсан"],
 ["Их Монгол Улс хэдэн онд байгуулагдсан бэ?","1206","1124","1368","1911"],
@@ -145,7 +150,7 @@ function $(i){return document.getElementById(i)}
 function isVip(){return S.vip>Date.now()}
 function tier(e){var t=TIERS[0];for(var i=0;i<TIERS.length;i++)if(e>=TIERS[i][0])t=TIERS[i];return t}
 function bdg(){return isVip()&&S.badge?" "+S.badge:""}
-function show(v){["home","game","res","board","vip","lobby"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
+function show(v){if(!AU)v="auth";["home","game","res","board","vip","lobby","auth"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});
  document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v||(v!=="board"&&v!=="vip"&&b.dataset.v==="home"))});
  if(v==="board")board();if(v==="vip")vip();if(v==="home")home()}
 function home(){var t=tier(S.elo),n=null;for(var i=0;i<TIERS.length;i++)if(TIERS[i][0]>S.elo){n=TIERS[i];break}
@@ -173,7 +178,7 @@ function ask(){var ix=G.q[G.i%G.q.length],q=Q[ix],c=q[1];if(!G.fr){S.seen=S.seen
   box.appendChild(b)})}
 var L=null,UID=null;
 function lerr(m){$("jm").textContent=m}
-function nick(){var v=($("nm").value||"").trim().slice(0,14);if(!v)v=S.name||("Тоглогч"+Math.floor(Math.random()*90+10));S.name=v;save();return v}
+function nick(){return S.name||"Тоглогч"}
 function mkPeer(id,ok,fail){if(!window.Peer){lerr("Сүлжээний сан ачаалагдсангүй. Интернэтээ шалгана уу");return}
  var p=new Peer(id);p.on("open",function(i){ok(p,i)});p.on("error",function(e){if(fail)fail(e)});return p}
 function mkLobby(){var c="",i;for(i=0;i<4;i++)c+="ABCDEFGHJKLMNPQRSTUVWXYZ23456789".charAt(Math.floor(Math.random()*32));
@@ -224,26 +229,51 @@ function end(){clearInterval(G.iv);if(G.fr)return fend();$("sh").classList.add("
  r=G.sc>bot?1:G.sc<bot?0:.5,ex=1/(1+Math.pow(10,(G.opp-S.elo)/400)),d=Math.round(32*(r-ex)),bonus=0;
  if(r===1){S.w++;S.streak++;if(S.streak>=3){bonus=Math.min(12,(S.streak-2)*4);d+=bonus}}
  else if(r===0){S.l++;S.streak=0}else S.streak=0;
- var old=tier(S.elo)[1];S.elo=Math.max(0,S.elo+d);save();
+ var old=tier(S.elo)[1];S.elo=Math.max(0,S.elo+d);save();cloudEnd();
  $("rt").textContent=r===1?"🏆 Ялалт":r===0?"😵 Ялагдал":"🤝 Тэнцлээ";
  $("rs").textContent="Та "+G.sc+" : "+bot+" өрсөлдөгч ("+G.opp+" ELO)";
  $("rd").textContent=(d>=0?"+":"")+d+" ELO";
  $("rb").textContent=(bonus?"🔥 Streak бонус +"+bonus+" · ":"")+"Одоо "+S.elo+" · "+tier(S.elo)[2]+" "+tier(S.elo)[1]+(old!==tier(S.elo)[1]?" (зэрэглэл өөрчлөгдлөө!)":"");
  show("res")}
-function board(){var P=[["Тэмүүлэн",2140,"🧠 Verified Brain"],["Саруул",1760,"👑 VIP Crown"],["Билгүүн",1510,""],["Номин",1380,"🦉 Night Owl"],["Анхаа",1190,""],["Батаа",1040,"🏆 Drill King"],["Цэцгээ",910,""]];
- P.push(["Та",S.elo,isVip()?S.badge:"",1]);P.sort(function(a,b){return b[1]-a[1]});var h="";
- P.forEach(function(p,i){h+='<div class="lb'+(p[3]?" me":"")+'"><b>'+(i+1)+'</b><span class="n">'+p[0]+(p[2]?'<span class="tag">'+p[2]+'</span>':"")+'</span><span>'+tier(p[1])[2]+" "+p[1]+"</span></div>"});
- $("lb").innerHTML=h}
-function buy(d){S.vip=Math.max(Date.now(),S.vip)+d*864e5;if(!S.badge)S.badge=BADGES[0];save();vip();home()}
+function board(){$("lb").textContent="Ачаалж байна...";DBF.collection("users").orderBy("elo","desc").limit(20).get().then(function(q){var box=$("lb"),i=0;box.innerHTML="";
+ q.forEach(function(d){var x=d.data(),r=document.createElement("div");i++;r.className="lb"+(d.id===AU.uid?" me":"");var b=document.createElement("b");b.textContent=i;
+  var n=document.createElement("span");n.className="n";n.textContent=x.name;if(x.vipUntil>Date.now()&&x.badge){var t=document.createElement("span");t.className="tag";t.textContent=x.badge;n.appendChild(t)}
+  var e=document.createElement("span");e.textContent=tier(x.elo)[2]+" "+x.elo;r.appendChild(b);r.appendChild(n);r.appendChild(e);box.appendChild(r)});
+ if(!i)box.textContent="Одоогоор тоглогч алга"}).catch(function(){$("lb").textContent="Ranking ачаалж чадсангүй"})}
+function buy(d){DBF.collection("vipRequests").doc(AU.uid).set({plan:d,email:AU.email,name:S.name,ts:Date.now()}).then(function(){$("vs").textContent="✅ "+d+" хоногийн VIP хүсэлт илгээгдлээ. QPay-ээр төлбөрөө хийнэ үү, админ баталгаажуулмагц идэвхжинэ."}).catch(function(){$("vs").textContent="Хүсэлт илгээж чадсангүй"})}
 function vip(){var v=isVip();$("vs").textContent=v?"VIP идэвхтэй: "+new Date(S.vip).toLocaleDateString("mn-MN")+" хүртэл":"VIP идэвхгүй";
- $("badges").innerHTML="";BADGES.forEach(function(b){var e=document.createElement("button");e.textContent=(v?"":"🔒 ")+b;e.disabled=!v;if(S.badge===b&&v)e.className="p";e.onclick=function(){S.badge=b;save();vip();home()};$("badges").appendChild(e)});
- $("themes").innerHTML="";THEMES.forEach(function(t){var e=document.createElement("button");e.textContent=(t[2]&&!v?"🔒 ":"")+t[1];e.disabled=!!t[2]&&!v;if(S.theme===t[0])e.className="p";e.onclick=function(){S.theme=t[0];save();vip();home()};$("themes").appendChild(e)})}
+ $("badges").innerHTML="";BADGES.forEach(function(b){var e=document.createElement("button");e.textContent=(v?"":"🔒 ")+b;e.disabled=!v;if(S.badge===b&&v)e.className="p";e.onclick=function(){cset({badge:b})};$("badges").appendChild(e)});
+ $("themes").innerHTML="";THEMES.forEach(function(t){var e=document.createElement("button");e.textContent=(t[2]&&!v?"🔒 ":"")+t[1];e.disabled=!!t[2]&&!v;if(S.theme===t[0])e.className="p";e.onclick=function(){cset({theme:t[0]})};$("themes").appendChild(e)})}
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){if(G&&G.iv&&!$("game").classList.contains("hide")){clearInterval(G.iv)}show(b.dataset.v)}});
-$("go").onclick=function(){start()};$("again").onclick=function(){start()};
+var FB_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+var AU=null,DBF=null,UNSUB=null,NM="",PL=null;
+function today(){return Math.floor((Date.now()+28800000)/86400000)}
+function cset(o){if(AU)DBF.collection("users").doc(AU.uid).update(o).catch(function(){})}
+function cloudEnd(){cset({elo:S.elo,w:S.w,l:S.l,streak:S.streak,pending:false})}
+function updAcc(){$("who").textContent="👤 "+(S.name||"");$("pl").textContent=isVip()?"👑 VIP: ranked тоглолт хязгааргүй":"Өнөөдөр: "+(S.pc||0)+"/5 үнэгүй ranked тоглолт"}
+function initFB(){show("auth");if(!FB_CONFIG.apiKey||!window.firebase){$("am").textContent="Firebase тохиргоо хийгдээгүй байна: index.html дотор FB_CONFIG-ийг бөглөнө үү.";return}
+ firebase.initializeApp(FB_CONFIG);DBF=firebase.firestore();
+ firebase.auth().onAuthStateChanged(function(u){AU=u;if(UNSUB){UNSUB();UNSUB=null}
+  if(!u){leave();show("auth");return}
+  var ref=DBF.collection("users").doc(u.uid);
+  ref.get().then(function(s){if(!s.exists)return ref.set({name:(NM||u.email.split("@")[0]).slice(0,14),elo:1000,w:0,l:0,streak:0,vipUntil:0,badge:"",theme:"default",playDay:0,playCount:0,pending:false})})
+  .then(function(){UNSUB=ref.onSnapshot(function(s){var x=s.data();if(!x)return;
+   S.elo=x.elo;S.w=x.w;S.l=x.l;S.streak=x.streak;S.vip=x.vipUntil;S.badge=x.badge;S.theme=x.theme;S.name=x.name;S.pc=x.playDay===today()?x.playCount:0;
+   if(!$("auth").classList.contains("hide"))show("home");home();updAcc();if(!$("vip").classList.contains("hide"))vip();
+   if(PL){var c=PL;PL=null;joinLobby(c)}})}).catch(function(e){$("am").textContent="Алдаа: "+e.message})})}
+function amsg(c){return {"auth/invalid-email":"Имэйл буруу байна","auth/weak-password":"Нууц үг хамгийн багадаа 6 тэмдэгт байна","auth/email-already-in-use":"Энэ имэйл бүртгэлтэй байна","auth/invalid-credential":"Имэйл эсвэл нууц үг буруу","auth/user-not-found":"Бүртгэл олдсонгүй","auth/wrong-password":"Нууц үг буруу","auth/missing-password":"Нууц үгээ оруулна уу"}[c]||"Алдаа: "+c}
+function authDo(up){if(!DBF)return;var e=$("em").value.trim(),p=$("pw").value,a=firebase.auth();$("am").textContent="";NM=$("nm").value.trim();
+ (up?a.createUserWithEmailAndPassword(e,p):a.signInWithEmailAndPassword(e,p)).catch(function(x){$("am").textContent=amsg(x.code)})}
+async function rankedStart(){if(!AU)return show("auth");var d=today(),ref=DBF.collection("users").doc(AU.uid);
+ try{await DBF.runTransaction(async function(tx){var x=(await tx.get(ref)).data(),vip=x.vipUntil>Date.now(),c=x.playDay===d?x.playCount:0;
+  if(!vip&&c>=5)throw new Error("limit");tx.update(ref,{playDay:d,playCount:c+1,pending:true})});start()}
+ catch(e){show("home");lerr(e.message==="limit"?"Өнөөдрийн 5 үнэгүй тоглолт дууслаа. Маргааш дахин тоглох эсвэл VIP авна уу.":"Алдаа гарлаа. Интернэт болон төхөөрөмжийн цагаа шалгана уу.")}}
+$("si").onclick=function(){authDo(0)};$("su").onclick=function(){authDo(1)};$("out").onclick=function(){leave();firebase.auth().signOut()};
+$("go").onclick=rankedStart;$("again").onclick=rankedStart;
 $("mk").onclick=function(){mkLobby()};$("ll").onclick=function(){leave();show("home")};
 
 $("jb").onclick=function(){var v=$("jc").value;/battle-/i.test(v)?join(v):joinLobby(v)};$("p7").onclick=function(){buy(7)};$("p30").onclick=function(){buy(30)};
-home();$("nm").value=S.name||"";if(/battle-/i.test(location.hash))join(location.hash.slice(1));else if(/lobby-/i.test(location.hash))joinLobby(location.hash.slice(7));
+if(/lobby-/i.test(location.hash))PL=location.hash.slice(7);home();initFB();
 </script>
 </body>
 </html>
